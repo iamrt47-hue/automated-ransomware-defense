@@ -1,0 +1,33 @@
+version: '3.8'
+
+networks:
+  hacking_sandbox:
+    driver: bridge
+
+volumes:
+  wazuh_data:
+  victim_data:
+
+services:
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.9.2
+    container_name: wazuh-manager
+    restart: always
+    ports:
+      - "1514:1514"
+    networks:
+      - hacking_sandbox
+    volumes:
+      - wazuh_data:/var/ossec/data
+
+  victim-server:
+    image: ubuntu:22.04
+    container_name: target-file-server
+    restart: always
+    stdin_open: true
+    tty: true
+    networks:
+      - hacking_sandbox
+    volumes:
+      - victim_data:/var/target_data
+
